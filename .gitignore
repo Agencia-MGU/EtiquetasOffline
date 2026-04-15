@@ -1,0 +1,43 @@
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE / editor
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# PHP / Composer
+/vendor/
+composer.lock
+.phpunit.result.cache
+.phpunit.cache/
+.phpcs-cache
+
+# Logs
+*.log
+
+# Magento runtime (se alguém copiar este repo para dentro de uma instalação)
+/generated/
+/var/
+/pub/static/
+/pub/media/
+
+# Environment / secrets
+.env
+.env.*
+*.local
+
+# Node (caso alguém adicione tooling frontend futuramente)
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Backups / temporários
+*.bak
+*.orig
+*.tmp

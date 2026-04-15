@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="etiqueta_offline"
+                 translate="label"
+                 type="text"
+                 sortOrder="200"
+                 showInDefault="1"
+                 showInWebsite="0"
+                 showInStore="0">
+            <label>Etiqueta Offline</label>
+            <tab>sales</tab>
+            <resource>Mageuni_EtiquetaOffline::config</resource>
+
+            <group id="general"
+                   translate="label"
+                   type="text"
+                   sortOrder="10"
+                   showInDefault="1"
+                   showInWebsite="0"
+                   showInStore="0">
+                <label>General</label>
+                <field id="enabled"
+                       translate="label"
+                       type="select"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="paper_size"
+                       translate="label comment"
+                       type="select"
+                       sortOrder="15"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Paper Size</label>
+                    <source_model>Mageuni\EtiquetaOffline\Model\Source\PaperSize</source_model>
+                    <comment>100×150mm é o formato padrão de impressoras térmicas (Zebra, Brother).</comment>
+                </field>
+                <field id="labels_per_page"
+                       translate="label"
+                       type="select"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Labels Per Page</label>
+                    <source_model>Mageuni\EtiquetaOffline\Model\Source\LabelsPerPage</source_model>
+                    <depends>
+                        <field id="*/*/paper_size">a4</field>
+                    </depends>
+                </field>
+                <field id="show_recipient_phone"
+                       translate="label"
+                       type="select"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Show Recipient Phone</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+
+            <group id="logo"
+                   translate="label"
+                   type="text"
+                   sortOrder="20"
+                   showInDefault="1"
+                   showInWebsite="0"
+                   showInStore="0">
+                <label>Logo</label>
+                <field id="image"
+                       translate="label comment"
+                       type="image"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Logo Image</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Image</backend_model>
+                    <upload_dir config="system/filesystem/media" scope_info="1">mageuni/etiquetaoffline</upload_dir>
+                    <base_url type="media" scope_info="1">mageuni/etiquetaoffline</base_url>
+                    <comment>Allowed file types: jpeg, gif, png.</comment>
+                </field>
+            </group>
+
+            <group id="sender"
+                   translate="label"
+                   type="text"
+                   sortOrder="30"
+                   showInDefault="1"
+                   showInWebsite="0"
+                   showInStore="0">
+                <label>Sender</label>
+                <field id="name"
+                       translate="label"
+                       type="text"
+                       sortOrder="10"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Name</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="street"
+                       translate="label"
+                       type="text"
+                       sortOrder="20"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Street</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="number"
+                       translate="label"
+                       type="text"
+                       sortOrder="30"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Number</label>
+                </field>
+                <field id="neighborhood"
+                       translate="label"
+                       type="text"
+                       sortOrder="40"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Neighborhood</label>
+                </field>
+                <field id="complement"
+                       translate="label"
+                       type="text"
+                       sortOrder="50"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Complement</label>
+                </field>
+                <field id="city"
+                       translate="label"
+                       type="text"
+                       sortOrder="60"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>City</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="region"
+                       translate="label"
+                       type="text"
+                       sortOrder="70"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Region</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="postcode"
+                       translate="label comment"
+                       type="text"
+                       sortOrder="80"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Postcode</label>
+                    <validate>required-entry validate-zip-international</validate>
+                    <comment>Formato esperado: 00000-000 ou 00000000.</comment>
+                </field>
+                <field id="phone"
+                       translate="label"
+                       type="text"
+                       sortOrder="90"
+                       showInDefault="1"
+                       showInWebsite="0"
+                       showInStore="0">
+                    <label>Phone</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

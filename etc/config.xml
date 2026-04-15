@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <etiqueta_offline>
+            <general>
+                <enabled>1</enabled>
+                <paper_size>a4</paper_size>
+                <labels_per_page>1</labels_per_page>
+                <show_recipient_phone>1</show_recipient_phone>
+            </general>
+        </etiqueta_offline>
+    </default>
+</config>

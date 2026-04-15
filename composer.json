@@ -1,0 +1,24 @@
+{
+    "name": "mageuni/module-etiqueta-offline",
+    "description": "Gera etiquetas de envio offline em PDF a partir da grid de pedidos do Magento.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "~8.2.0",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-sales": "*",
+        "magento/module-ui": "*",
+        "magento/module-config": "*",
+        "tecnickcom/tcpdf": "^6.6"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Mageuni\\EtiquetaOffline\\": ""
+        }
+    }
+}

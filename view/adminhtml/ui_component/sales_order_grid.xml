@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+	<listingToolbar name="listing_top">
+		<massaction name="listing_massaction">
+			<action name="mageuni_print_label">
+				<settings>
+					<confirm>
+						<message translate="true">Deseja imprimir a etiqueta dos pedidos selecionados?</message>
+						<title translate="true">Imprimir etiqueta (offline)</title>
+					</confirm>
+					<url path="mageuni_etiquetaoffline/order/massPrint"/>
+					<type>mageuni_print_label</type>
+					<label translate="true">Imprimir etiqueta (offline)</label>
+				</settings>
+			</action>
+		</massaction>
+	</listingToolbar>
+</listing>
